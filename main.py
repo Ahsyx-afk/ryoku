@@ -1,3 +1,18 @@
+import json as js
+
+
+try:
+    with open("users.json","r") as file:
+        users=js.load(file)
+        print(users)
+except FileNotFoundError:
+    users={}    
+    
+
+
+
+
+
 user_preferences={
     "Locations":["Ernakulam","Bangalore"],
     "Languages":["Python","JavaScript"],
@@ -6,30 +21,7 @@ user_preferences={
 
 }
 
-print(user_preferences["Locations"])
-print(user_preferences["Languages"])
-print(user_preferences["Experience"])
 
-
-users={
-    "user_101": {
-        "locations": ["Ernakulam"],
-        "experience": "fresher"
-    }
-}
-
-users["user_201"]={
-    "locations": ["kochi","Banglore"],
-    "languages":["Java"],
-    "experience": "fresher",
-    "roles":["Java Developer"]
-}
-
-print(users["user_201"]["locations"])
-
-users["user_201"]["experience"]="1 year"
-users["user_201"]["locations"].append("Kochi")
-print(f"{users['user_201']['locations']}\n{users['user_201']['experience']}")
 
 
 def update_experience(user_id,new_experience):
@@ -38,6 +30,12 @@ def update_experience(user_id,new_experience):
     else:
         print("user not found")
 
-update_experience("user_201","2 years")
-print(users["user_201"]["experience"])
-update_experience("user_999", "2 years")
+update_experience("user_201", "2 years")
+
+
+with open("users.json","w") as file:
+    js.dump(users,file,indent=4)
+ 
+
+
+

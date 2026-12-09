@@ -12,3 +12,6 @@ __pycache__/
 # Testing
 .pytest_cache/
 .coverage
+
+# Local user data
+users.json
